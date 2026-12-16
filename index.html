@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f5fa">
+  <title>LoopSpace — Your social circle</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <main id="auth" class="auth-page" hidden>
+    <section class="auth-brand">
+      <a class="brand brand-light" href="/"><span class="loop-logo"><i></i><i></i></span>LoopSpace<span class="brand-dot">.</span></a>
+      <div class="brand-content">
+        <div class="orbit-art" aria-hidden="true"><span></span><span></span><span></span><b>✳</b></div>
+        <h1>Good things happen<br>in good company.</h1>
+        <p>A little space for big ideas, everyday moments and meaningful connections.</p>
+      </div>
+      <p class="brand-footer">Your people. Your space.</p>
+    </section>
+    <section class="auth-form-side">
+      <div class="auth-form-wrap">
+        <span class="auth-label">YOUR SOCIAL CIRCLE</span>
+        <h1 id="authTitle">Welcome back.</h1>
+        <p id="authDescription" class="muted">Sign in and pick up where you left off.</p>
+        <form id="authForm">
+          <div id="registerFields" hidden>
+            <label for="name">Full name</label>
+            <input id="name" name="name" maxlength="60" placeholder="Your name" autocomplete="name">
+            <label for="username">Username</label>
+            <input id="username" name="username" maxlength="25" minlength="3" pattern="[A-Za-z0-9_]+" placeholder="e.g. mahnoor_khalid" title="Use 3–25 letters, numbers or underscores. No spaces." aria-describedby="usernameHelp" autocomplete="username">
+            <small id="usernameHelp" class="field-help">Use 3–25 letters, numbers or underscores. No spaces or special characters.</small>
+          </div>
+          <label id="emailLabel" for="email">Email or username</label>
+          <input id="email" name="email" required placeholder="Enter your email or username" autocomplete="username">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required placeholder="Enter password" autocomplete="current-password">
+          <small class="field-help">New accounts require at least 8 characters.</small>
+          <p id="authError" class="form-error" aria-live="polite"></p>
+          <button id="authSubmit" class="primary full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="auth-switch"><span id="switchText">New to LoopSpace?</span> <button class="text-button" id="authToggle">Create an account</button></p>
+      </div>
+      <p class="auth-note">LoopSpace · A CodeAlpha full-stack project</p>
+    </section>
+  </main>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="brand" id="brandHome" aria-label="LoopSpace home"><span class="loop-logo"><i></i><i></i></span>LoopSpace<span class="brand-dot">.</span></button>
+        <div class="header-search"><span aria-hidden="true">⌕</span><input id="globalSearch" placeholder="Find people..." aria-label="Find people"></div>
+        <button id="headerProfile" class="header-profile" aria-label="Your profile"><span id="headerAvatar" class="avatar avatar-small"></span><span id="headerName"></span></button>
+      </div>
+    </header>
+    <div class="shell">
+      <aside class="sidebar">
+        <nav class="nav-menu" aria-label="Main navigation">
+          <button class="nav-btn active" data-view="home"><span class="nav-symbol">⌂</span>Home feed</button>
+          <button class="nav-btn" data-view="following"><span class="nav-symbol">◎</span>Following</button>
+          <button class="nav-btn" data-view="discover"><span class="nav-symbol">⌕</span>Discover people</button>
+          <button class="nav-btn" data-view="profile"><span class="nav-symbol">◉</span>My profile</button>
+        </nav>
+        <button id="newPost" class="primary new-post"><span aria-hidden="true">＋</span> Create post</button>
+        <div class="sidebar-bottom">
+          <div class="mini-profile">
+            <span id="sideAvatar" class="avatar"></span>
+            <div class="mini-name"><strong id="sideName"></strong><span id="sideUsername" class="muted"></span></div>
+          </div>
+          <button id="logout" class="nav-btn signout"><span class="nav-symbol">↪</span>Sign out</button>
+          <p class="sidebar-note">© 2026 LoopSpace</p>
+        </div>
+      </aside>
+      <main class="center" id="mainContent">
+        <section id="feedView">
+          <div id="feedTitle" class="page-heading"><div><p class="eyebrow">YOUR SPACE</p><h1>Home feed</h1></div><button id="refreshFeed" class="outline small">Refresh ↻</button></div>
+          <div id="composer" class="card composer">
+            <div class="compose-top"><span id="composerAvatar" class="avatar"></span><label class="sr-only" for="postContent">Write a post</label><textarea id="postContent" rows="3" maxlength="2000" placeholder="What's on your mind?"></textarea></div>
+            <div id="mediaPreview" class="media-preview" hidden>
+              <div id="previewContent" class="preview-content"></div>
+              <div class="preview-details"><span id="mediaFilename"></span><button id="removeMedia" type="button" class="text-button danger">Remove</button></div>
+            </div>
+            <input id="mediaInput" type="file" hidden>
+            <div class="compose-bottom">
+              <div class="media-tools">
+                <button id="choosePhoto" class="media-tool" type="button"><span class="photo-symbol" aria-hidden="true">▧</span> Photo</button>
+                <button id="chooseVideo" class="media-tool" type="button"><span class="video-symbol" aria-hidden="true">▶</span> Video</button>
+              </div>
+              <div class="publish-tools"><span id="charCount" class="muted">0 / 2000</span><button id="publishPost" class="primary">Post to feed <span aria-hidden="true">↗</span></button></div>
+            </div>
+          </div>
+          <div id="feedList" class="post-list" aria-live="polite"></div>
+        </section>
+        <section id="discoverView" hidden>
+          <div class="page-heading"><div><p class="eyebrow">EXPAND YOUR CIRCLE</p><h1>Discover people</h1></div></div>
+          <div class="card discover-card"><label for="peopleSearch">Search members</label><input id="peopleSearch" placeholder="Name or username..."><div id="peopleList" class="people-list"></div></div>
+        </section>
+        <section id="profileView" hidden>
+          <div class="page-heading"><div><p class="eyebrow">MEMBER PROFILE</p><h1 id="profileHeading">Profile</h1></div></div>
+          <article id="profileCard" class="card profile-card"></article>
+          <div class="section-heading"><h2>Posts</h2></div>
+          <div id="profilePosts" class="post-list"></div>
+        </section>
+      </main>
+      <aside class="right-sidebar">
+        <section class="welcome-card">
+          <p class="eyebrow">WELCOME TO THE LOOP</p>
+          <h2 id="welcomeName">Hello!</h2>
+          <p>Make connections, share what matters and keep your circle close.</p>
+          <div class="welcome-orbit" aria-hidden="true"></div>
+        </section>
+        <section class="card suggestions">
+          <div class="section-heading"><h2>People to follow</h2><button id="seeAll" class="text-button">See all</button></div>
+          <div id="suggestionsList"></div>
+        </section>
+        <p class="side-footer">A space for authentic connection.<br>Built with Node.js, Express & SQLite.</p>
+      </aside>
+    </div>
+  </div>
+
+  <dialog id="editDialog" class="dialog">
+    <form id="editForm">
+      <div class="section-heading"><h2>Edit your profile</h2><button type="button" id="closeEdit" class="icon-button" aria-label="Close dialog">×</button></div>
+      <div class="avatar-edit">
+        <span id="editAvatarPreview" class="avatar edit-avatar"></span>
+        <div><label for="avatarInput" class="outline small avatar-upload-label">Choose profile picture</label><input id="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only"><p class="field-help">JPG, PNG or WebP · up to 8 MB</p>
+        <label class="remove-avatar-label"><input id="removeAvatar" type="checkbox"> Remove profile picture</label></div>
+      </div>
+      <label for="editName">Full name</label>
+      <input id="editName" required maxlength="60">
+      <label for="editBio">Bio</label>
+      <textarea id="editBio" rows="4" maxlength="200" placeholder="Share a little about yourself..."></textarea>
+      <button type="submit" id="saveProfile" class="primary full">Save profile</button>
+    </form>
+  </dialog>
+
+  <template id="postTemplate">
+    <article class="card post">
+      <div class="post-head">
+        <button class="avatar profile-link" aria-label="View author profile"></button>
+        <div class="post-author"><button class="author-name profile-link"></button><span class="post-meta"></span></div>
+        <button class="delete-post text-button danger" hidden>Delete</button>
+      </div>
+      <p class="post-content"></p>
+      <div class="post-media" hidden></div>
+      <div class="post-actions">
+        <button class="action like-button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span><span class="like-count">0</span> Likes</button>
+        <button class="action comment-button" aria-expanded="false"><span aria-hidden="true">💬︎</span><span class="comment-count">0</span> Comments</button>
+      </div>
+      <div class="comment-area" hidden>
+        <div class="comments-list"></div>
+        <form class="comment-form"><label class="sr-only">Write a comment</label><input class="comment-input" required maxlength="500" placeholder="Write a comment..." aria-label="Write a comment"><button class="primary small" type="submit">Send</button></form>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
